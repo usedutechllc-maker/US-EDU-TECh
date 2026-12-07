@@ -408,3 +408,5 @@ footer a:hover{color:#fff}
 .uni-logo.nologo{background:#fff;border-color:var(--line)}
 .uni-logo.nologo .uni-crest{display:grid;margin:0}
 .uni-badge{position:static;align-self:flex-start}
+/* keep fallback drawing hidden behind a loaded photo */
+.ill-photo img,.scene-photo img,.ph-art.ph-photo img,.state .tile-photo,.card-photo img{background:#e9eef8}
