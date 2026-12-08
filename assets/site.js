@@ -53,15 +53,21 @@
     $$('#featTabs .tab').forEach(function(t){t.addEventListener('click',function(){$$('#featTabs .tab').forEach(function(x){x.setAttribute('aria-pressed','false');});t.setAttribute('aria-pressed','true');drawF(t.dataset.f);});});
   }
 
-  /* Home search -> programs page */
+  /* Home search -> programs page (finder) */
   var hs=$('#homeSearch');
   if(hs){hs.addEventListener('submit',function(e){
     e.preventDefault();
-    var q=$('#q').value.toLowerCase(),d=$('#dest')?$('#dest').value:'any';
-    var f=/health|nurs|public|mha|mph/.test(q)?'health':/mba|business|finance|market|bba/.test(q)?'business':/comput|data|engin|science|ai|cyber|stem|it\b|information/.test(q)?'stem':'';
-    var tok=[d!=='any'?d:'',f].filter(Boolean).join('-')||'all';
-    location.href='programs.html#'+tok;
+    var q=$('#q').value.trim(),d=$('#dest')?$('#dest').value:'any',p=[];
+    if(q)p.push('q='+encodeURIComponent(q));
+    if(d&&d!=='any')p.push('country='+d);
+    location.href='programs.html'+(p.length?'?'+p.join('&'):'')+'#finder';
   });}
+
+  /* Contact form: prefill from the finder */
+  try{var cp=new URLSearchParams(location.search),cm=$('#cmsg');
+    if(cm&&(cp.get('course')||cp.get('university'))){
+      cm.value='I am interested in '+(cp.get('course')?cp.get('course'):'a program')+(cp.get('university')?' at '+cp.get('university'):'')+'. Please share admission requirements, tuition and the next intake.';
+    }}catch(e){}
 
   /* Destination page programs */
   var dp=$('#destProgs');

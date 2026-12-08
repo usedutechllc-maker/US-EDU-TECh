@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=20261207k">
+<link rel="stylesheet" href="assets/style.css?v=20261207m">
 </head>
 <body>
 <header class="top">
@@ -25,21 +25,43 @@
 </header>
 <main><section class="page-hero bgimg" style="--sbg:url('https://images.unsplash.com/photo-1758270705482-cee87ea98738?auto=format&fit=crop&w=1600&q=60')"><div class="wrap ph-grid"><div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Programs</span></nav>
-<span class="pill">Program finder</span><h1>Explore programs around the world</h1><p class="lead">Search popular fields, degree levels and destinations. Your counselor then matches you with specific institutions, tuition and intake dates.</p></div>
+<span class="pill">Program finder</span><h1>Explore programs around the world</h1><p class="lead">Search courses, universities and intakes across 8 countries, including verified programs at our partner universities.</p></div>
 <div class="ph-art ph-photo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#fff3d6"/><circle cx="100" cy="100" r="62" fill="#fff"/><g transform="translate(64 64) scale(3)" fill="none" stroke="#5b52d6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5M8 7h7"/></g><circle cx="168" cy="44" r="12" fill="#ffc23d"/><circle cx="34" cy="160" r="8" fill="#ff6b4a"/></svg><img src="https://images.unsplash.com/photo-1758270705482-cee87ea98738?auto=format&fit=crop&w=900&q=70" alt="Students talking in a lecture hall" loading="lazy" onerror="this.remove()"></div></div></section>
-<section class="sec"><div class="wrap">
-<div class="finder" role="search">
-<label class="sr" for="pq" style="display:contents"><input id="pq" placeholder="Search a subject, e.g. data, nursing, MBA" aria-label="Search programs"></label>
-<select id="pdest" aria-label="Destination"><option value="any">All destinations</option><option value="us">USA</option><option value="uk">United Kingdom</option><option value="ca">Canada</option><option value="au">Australia</option><option value="de">Germany</option><option value="ie">Ireland</option><option value="nz">New Zealand</option><option value="fr">France</option></select>
-<select id="plevel" aria-label="Degree level"><option value="any">All levels</option><option value="grad">Master's</option><option value="ug">Bachelor's</option><option value="cert">Certificate</option></select>
-<select id="psort" aria-label="Sort"><option value="pop">Most popular</option><option value="az">A to Z</option></select>
+<section class="sec finder-sec" id="finder">
+<div class="wrap">
+<form class="finder2" id="finderForm" role="search" autocomplete="off">
+  <div class="f2-row">
+    <label class="f2 f2-wide" for="fq"><span>Course or subject</span><input id="fq" placeholder="e.g. Computer Science, MBA, Nursing"></label>
+    <label class="f2" for="fcountry"><span>Country</span><select id="fcountry"><option value="any">All countries</option></select></label>
+    <label class="f2 f2-wide" for="funi"><span>University</span><input id="funi" list="uniList" placeholder="Type a university name"><datalist id="uniList"></datalist></label>
+  </div>
+  <div class="f2-row">
+    <label class="f2" for="fintake"><span>Intake month</span><select id="fintake"><option value="0">Any month</option></select></label>
+    <label class="f2" for="flevel"><span>Level</span><select id="flevel"><option value="any">All levels</option></select></label>
+    <div class="f2-actions"><button class="btn btn-blue" type="submit">Search</button><button class="btn btn-white" type="button" id="finderReset">Clear</button></div>
+  </div>
+  <div class="f2-quick"><span>Popular:</span>
+    <button type="button" data-quick="Computer Science">Computer Science</button><button type="button" data-quick="MBA">MBA</button>
+    <button type="button" data-quick="Data">Data &amp; Analytics</button><button type="button" data-quick="Cyber">Cyber Security</button>
+    <button type="button" data-quick="Nursing">Nursing</button><button type="button" data-quick="Education">Education</button>
+  </div>
+</form>
+
+<div id="results" class="results">
+  <p class="res-summary" id="resSummary" aria-live="polite">Loading programs…</p>
+
+  <div class="res-head"><h2>Programs at our partner universities <span class="res-count" id="cntPartners">0</span></h2>
+  <p>Courses and intake months checked against each university's official website. Exact start dates change each year; we confirm them when you apply.</p></div>
+  <div class="res-partners" id="resPartners"></div>
+
+  <div class="res-head"><h2>Other universities <span class="res-count" id="cntUnis">0</span></h2>
+  <p id="uniHint">Typical intakes for each country are shown. Course offerings and exact dates vary by university.</p></div>
+  <div class="res-unis" id="resUnis"></div>
+  <div class="more-wrap"><button class="btn btn-white" type="button" id="moreUnis" hidden>Show more universities</button></div>
+  <p class="note">University directory: public data covering 3,400+ universities in the USA, UK, Canada, Australia, Germany, Ireland, New Zealand and France. Intake months for non-partner universities are typical for their country, not confirmed for each university.</p>
 </div>
-<div class="tabs" id="progTabs" role="group" aria-label="Field of study">
-<button class="tab" type="button" data-f="all" aria-pressed="true">All fields</button><button class="tab" type="button" data-f="stem" aria-pressed="false">STEM</button><button class="tab" type="button" data-f="biz" aria-pressed="false">Business</button><button class="tab" type="button" data-f="health" aria-pressed="false">Healthcare</button></div>
-<p class="count" id="pcount" aria-live="polite"></p>
-<div class="prog-grid" id="progGrid"></div>
-<div class="callout" style="margin-top:32px"><span class="ic bg-sun" style="width:40px;height:40px">!</span><p><b>About work options.</b> Work rights during and after study depend on the destination, the program and current government rules. We confirm details before you apply.</p></div>
-</div></section>
+</div>
+</section>
 <section style="padding-top:0"><div class="wrap"><div class="cta"><div><h2>Not sure which program fits?</h2><p>Tell us your background and goals. We'll suggest programs that match your profile and budget.</p></div><div class="btns"><a class="btn btn-sun" href="contact.html">Get program advice</a><a class="btn btn-white" href="how-it-works.html">How it works</a></div></div></div></section></main>
 <footer>
   <div class="wrap">
@@ -56,6 +78,7 @@
     <div class="legal"><span>&copy; <span id="year">2026</span> US Edu Tech. All rights reserved.</span><span>Admission and visa decisions are made by institutions and government officials.</span></div>
   </div>
 </footer>
-<script src="assets/site.js?v=20261207k"></script>
+<script src="assets/finder.js?v=20261207f" defer></script>
+<script src="assets/site.js?v=20261207m"></script>
 </body>
 </html>
