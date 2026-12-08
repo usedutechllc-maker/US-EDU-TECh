@@ -593,3 +593,17 @@ footer h4{font-size:17px;font-weight:800}
 .trust{font-size:16px}
 .float b{font-size:16px}.float small{font-size:13.5px}
 .search span{font-size:12.5px}.search input,.search select{font-size:16.5px}
+
+/* Equal-height hero banners on every inner page */
+.page-hero.bgimg h1{max-width:24ch}
+.page-hero.bgimg .lead{max-width:62ch}
+.page-hero.bgimg .ph-grid{padding-block:64px!important}
+.page-hero.bgimg .ph-grid{min-height:564px;align-content:center;box-sizing:border-box}
+@media (max-width:1100px){.page-hero.bgimg .ph-grid{min-height:600px}}
+@media (max-width:820px){.page-hero.bgimg .ph-grid{min-height:540px;padding-block:48px!important}}
+@media (max-width:620px){
+  .page-hero.bgimg h1{font-size:32px}
+  .page-hero.bgimg .lead{font-size:17px}
+  .page-hero.bgimg .ph-cta .btn{padding:14px 20px;font-size:16px}
+}
+@media (max-width:620px){.page-hero.bgimg .ph-grid{min-height:596px}}

@@ -1,8 +1,6 @@
-Put official partner logo files in this folder.
-
-Monroe University: save its logo here as  monroe-university.png
-(a transparent PNG about 400px wide works best). Until the file is added,
-the website shows an "MU" shield in its place.
-
-To replace any other logo with your own copy, save the file here and change
-its src in index.html (search for "uni-logo").
+Official partner logos used on the home page.
+- westcliff-university.png  (supplied by US Edu Tech)
+- monroe-university.png     (supplied by US Edu Tech)
+Tennessee Wesleyan, IAU and Bay Atlantic logos load from each university's
+own website. To use your own copies, save them here and update their src
+in index.html (search for "uni-logo").
