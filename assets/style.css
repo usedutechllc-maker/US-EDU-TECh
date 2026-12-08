@@ -410,3 +410,9 @@ footer a:hover{color:#fff}
 .uni-badge{position:static;align-self:flex-start}
 /* keep fallback drawing hidden behind a loaded photo */
 .ill-photo img,.scene-photo img,.ph-art.ph-photo img,.state .tile-photo,.card-photo img{background:#e9eef8}
+
+/* Official US Edu Tech logo */
+.brand-logo{display:block;height:56px;width:auto}
+@media (max-width:560px){.brand-logo{height:40px}}
+.brand-foot{display:inline-flex;background:#fff;border-radius:14px;padding:10px 14px}
+.brand-foot .brand-logo{height:46px}
